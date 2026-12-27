@@ -24,3 +24,10 @@ def test_generate_quiz_returns_fill_in_the_blank_questions():
             {"question": "The cell membrane controls _____.", "answer": "transport"},
         ]
     }
+
+
+def test_generate_quiz_rejects_empty_text():
+    response = client.post("/generate-quiz", json={"text": "", "num_questions": 3})
+
+    assert response.status_code == 400
+    assert response.json() == {"detail": "Text must not be empty."}
