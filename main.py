@@ -1,3 +1,5 @@
+"""FastAPI application and routes for the quiz service."""
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -16,12 +18,14 @@ app.add_middleware(
 
 
 @app.get("/health")
-def health():
+def health() -> dict[str, str]:
+    """Report that the service is running."""
     return {"status": "ok"}
 
 
 @app.post("/generate-quiz", response_model=QuizResponse)
-def generate_quiz(request: QuizRequest):
+def generate_quiz(request: QuizRequest) -> QuizResponse:
+    """Generate fill-in-the-blank questions from lecture notes."""
     if not request.text.strip():
         raise HTTPException(status_code=400, detail="Text must not be empty.")
     return QuizResponse(questions=build_quiz(request.text, request.num_questions))
