@@ -9,6 +9,15 @@ class QuizRequest(BaseModel):
     num_questions: int
 
 
+class QuizQuestion(BaseModel):
+    question: str
+    answer: str
+
+
+class QuizResponse(BaseModel):
+    questions: list[QuizQuestion]
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
